@@ -27,7 +27,7 @@ function applyActiveRole() {
         return; // biarkan teks asal, jangan paparkan peranan yang salah
     }
 
-    statusText.textContent = activeRole.trim();
+    statusText.textContent = activeRole.trim() === 'Penyelaras Intervensi' ? 'Intervention Coordinator' : activeRole.trim();
 }
 
 /* ────────────────────────────────────────────────────────

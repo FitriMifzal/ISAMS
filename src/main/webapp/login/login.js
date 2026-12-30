@@ -26,20 +26,15 @@ function updateFieldsBasedOnRole(role) {
     if (role === 'Penyelaras Intervensi') {
         idGroup.classList.remove('hidden');
         icGroup.classList.add('hidden');
-
         idField.required = true;
         icField.required = false;
-
         idField.value = '';
         icField.value = '';
-
     } else {
         idGroup.classList.add('hidden');
         icGroup.classList.remove('hidden');
-
         idField.required = false;
         icField.required = true;
-
         idField.value = '';
         icField.value = '';
     }
@@ -58,12 +53,11 @@ function handleLogin(event) {
 
     if (selectedRole === 'Penyelaras Intervensi') {
         if (!piId) {
-            showError('Please enter your Penyelaras ID');
+            showError('Please enter your Intervention Coordinator ID');
             return;
         }
-
         if (!/^\d+$/.test(piId)) {
-            showError('Penyelaras ID must be number only');
+            showError('Intervention Coordinator ID must be number only');
             return;
         }
     }
@@ -120,10 +114,8 @@ function handleLogin(event) {
     })
     .catch(error => {
         console.error('Login error:', error);
-
         loginBtn.disabled = false;
         loginBtn.innerHTML = '<i class="fas fa-sign-in-alt" style="margin-right: 8px;"></i>Login';
-
         showError('Failed to connect to server.');
     });
 }

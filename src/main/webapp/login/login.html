@@ -4,18 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | KV Student Management System</title>
-    
+
     <!-- Font Awesome for Eye Icon -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <!-- CSS -->
     <link rel="stylesheet" href="login.css">
 </head>
 <body>
+
     <!-- LOGIN CONTAINER -->
     <div class="login-container">
+
         <!-- LOGIN CARD -->
         <div class="login-card">
+
             <!-- BACK BUTTON TO LANDING PAGE -->
             <a href="../LandingPage/LandingPage.html" class="back-button" title="Back to Landing Page">
                 <i class="fas fa-arrow-left"></i>
@@ -42,7 +45,7 @@
                             data-role="Penyelaras Intervensi"
                             checked
                         >
-                        <span>Penyelaras Intervensi</span>
+                        <span>Intervention Coordinator</span>
                     </label>
                     <label class="radio-option">
                         <input 
@@ -58,14 +61,15 @@
 
             <!-- LOGIN FORM -->
             <form id="loginForm" onsubmit="handleLogin(event)">
-                <!-- ID FIELD (Penyelaras only) -->
+
+                <!-- ID FIELD (Intervention Coordinator only) -->
                 <div class="form-group" id="idGroup">
-                    <label for="id">Penyelaras ID <span class="required-star">*</span></label>
+                    <label for="id">Intervention Coordinator ID <span class="required-star">*</span></label>
                     <input 
                         type="text" 
                         id="id" 
                         class="form-control" 
-                        placeholder="Enter your Penyelaras ID"
+                        placeholder="Enter your Intervention Coordinator ID"
                     >
                 </div>
 
@@ -112,6 +116,7 @@
                     <i class="fas fa-sign-in-alt" style="margin-right: 8px;"></i>
                     Login
                 </button>
+
             </form>
 
             <!-- FOOTER NOTE -->
@@ -119,10 +124,13 @@
                 <i class="fas fa-shield-alt footer-icon"></i>
                 System will redirect to Dashboard after successful login
             </p>
+
         </div>
+
     </div>
 
     <!-- SCRIPTS -->
     <script src="login.js"></script>
+
 </body>
 </html>

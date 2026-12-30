@@ -32,7 +32,8 @@ function loadProfileData() {
 
             document.getElementById('profileDisplayName').textContent = data.tName;
             
-            const currentRole = localStorage.getItem('active_role') || 'Teacher';
+            const storedRole = localStorage.getItem('active_role') || 'Teacher';
+            const currentRole = storedRole === 'Penyelaras Intervensi' ? 'Intervention Coordinator' : storedRole;
             
             const profileDisplayRoleEl = document.getElementById('profileDisplayRole');
             if (profileDisplayRoleEl) {

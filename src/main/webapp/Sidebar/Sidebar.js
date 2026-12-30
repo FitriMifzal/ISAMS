@@ -21,14 +21,19 @@
     function initRole() {
         var role = localStorage.getItem('active_role') || 'Teacher';
 
+        // Samakan istilah front end dengan nilai backend (untuk perbandingan sahaja)
+        function toBackendRole(value) {
+            return value === 'Intervention Coordinator' ? 'Penyelaras Intervensi' : value;
+        }
+
         var roleBadgeEl = document.querySelector('.role-badge');
         if (roleBadgeEl) {
-            roleBadgeEl.textContent = role;
+            roleBadgeEl.textContent = toBackendRole(role) === 'Penyelaras Intervensi' ? 'Intervention Coordinator' : role;
         }
 
         document.querySelectorAll('.nav-item[data-role]').forEach(function (item) {
             var allowedRole = item.getAttribute('data-role');
-            if (allowedRole !== role) {
+            if (toBackendRole(allowedRole) !== toBackendRole(role)) {
                 item.style.display = 'none';
             } else {
                 item.style.display = '';
@@ -37,7 +42,7 @@
 
         document.querySelectorAll('.sub-nav-item[data-role]').forEach(function (item) {
             var allowedRole = item.getAttribute('data-role');
-            if (allowedRole !== role) {
+            if (toBackendRole(allowedRole) !== toBackendRole(role)) {
                 item.style.display = 'none';
             } else {
                 item.style.display = '';
