@@ -74,9 +74,9 @@ function handleForm(event) {
         return;
     }
 
-    // ✅ VALIDATION 2: Class Code must be at least 3 characters
-    if (classCode.length < 3) {
-        showError("Class Code must be at least 3 characters long!");
+    // ✅ VALIDATION 2: Class Code must be at least 8 characters
+    if (classCode.length < 8) {
+        showError("Class Code must be at least 8 characters long!");
         return;
     }
 
@@ -87,9 +87,9 @@ function handleForm(event) {
         return;
     }
 
-    // ✅ VALIDATION 4: Class Name must be at least 3 characters
-    if (className.length < 3) {
-        showError("Class Name must be at least 3 characters long!");
+    // ✅ VALIDATION 4: Class Name must be at least 8 characters
+    if (className.length < 8) {
+        showError("Class Name must be at least 8 characters long!");
         return;
     }
 
