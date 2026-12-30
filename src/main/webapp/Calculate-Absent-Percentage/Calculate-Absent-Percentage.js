@@ -5,6 +5,7 @@
 
 let studentDatabase = [];
 let selectedStudent = null;
+let attendanceRequestId = 0;
 
 document.addEventListener('DOMContentLoaded', function () {
     sessionStorage.setItem('profile_return_url', window.location.href);
@@ -13,6 +14,17 @@ document.addEventListener('DOMContentLoaded', function () {
         window.location.href = "../Create-Account/Create-Account.html";
         return;
     }
+
+    const filters = document.getElementById("attendanceFilters");
+    filters.addEventListener("change", function () {
+        attendanceRequestId++;
+        document.getElementById("calcBody").innerHTML = "";
+        setAttendanceStatus();
+    });
+    filters.addEventListener("submit", function (event) {
+        event.preventDefault();
+        loadMatchedStudents();
+    });
 
     loadClasses();
     loadSubjects();
@@ -86,21 +98,44 @@ function loadSubjects() {
         })
         .catch(err => console.log(err));
 }
+function setAttendanceStatus(state = "", title = "", detail = "") {
+    const status = document.getElementById("attendanceStatus");
+    status.hidden = !state;
+    status.dataset.state = state;
+    status.querySelector("strong").textContent = title;
+    status.querySelector("span").textContent = detail;
+}
+
 function loadMatchedStudents() {
     let classId = document.getElementById("classSelect").value;
     let subId = document.getElementById("subjectSelect").value;
 
+    const requestId = ++attendanceRequestId;
+    const tbody = document.getElementById("calcBody");
+    tbody.innerHTML = "";
     if (classId === "" || subId === "") {
-        document.getElementById("calcBody").innerHTML = "";
+        setAttendanceStatus();
         return;
     }
 
+    setAttendanceStatus("loading", "Loading attendance records…");
     fetch("/ISAMS/AbsentRecordController?classId=" + classId + "&subId=" + subId)
-        .then(response => response.json())
+        .then(response => {
+            if (!response.ok) throw new Error("HTTP " + response.status);
+            return response.json();
+        })
         .then(data => {
-            let tbody = document.getElementById("calcBody");
-            tbody.innerHTML = "";
+            // Ignore results if the filters changed or LOAD was clicked again.
+            if (requestId !== attendanceRequestId) return;
 
+            if (!Array.isArray(data)) throw new Error("Invalid attendance response");
+            if (data.length === 0) {
+                setAttendanceStatus("empty", "No attendance records found",
+                    "Try a different class or subject, then click LOAD.");
+                return;
+            }
+
+            setAttendanceStatus();
             data.forEach(item => {
                 addRowToTable({
                     name: item.studName,
@@ -113,7 +148,13 @@ function loadMatchedStudents() {
                 });
             });
         })
-        .catch(error => console.error("Absent record error:", error));
+        .catch(error => {
+            if (requestId !== attendanceRequestId) return;
+            tbody.innerHTML = "";
+            setAttendanceStatus("error", "Unable to load attendance records",
+                "Click LOAD to try again.");
+            console.error("Absent record error:", error);
+        });
 }
 
 function addRowToTable(item) {

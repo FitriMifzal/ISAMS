@@ -7,6 +7,41 @@
     
     <link rel="stylesheet" href="../Sidebar/Sidebar.css">
     <link rel="stylesheet" href="Calculate-Absent-Percentage.css">
+    <style>
+        .sheet-table-wrapper {
+            overflow-x: auto;
+        }
+
+        #attendanceStatus:not([hidden]) {
+            display: grid;
+            justify-items: center;
+            gap: 5px;
+            padding: 22px 16px;
+            text-align: center;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-top: 0;
+            border-radius: 0 0 6px 6px;
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        #attendanceStatus strong {
+            font-size: 16px;
+            color: #1e293b;
+        }
+
+        #attendanceStatus svg {
+            color: var(--kv-orange);
+            margin-bottom: 3px;
+        }
+
+        #attendanceStatus:not([data-state="empty"]) svg,
+        #attendanceStatus span:empty {
+            display: none;
+        }
+    </style>
 </head>
 <body>
 
@@ -70,18 +105,17 @@
             
 			<div class="content-card">
 				<h2 class="card-title">Select Class and Subject</h2>
-				<p class="card-sub">Select class and subject to display matching
-					students.</p>
+				<p class="card-sub">Select a class and subject, then click LOAD to display matching students.</p>
 
-				<div style="display: flex; gap: 12px; max-width: 700px;">
-					<select id="classSelect" class="search-input"
-						onchange="loadMatchedStudents()">
+				<form id="attendanceFilters" class="select-row" style="max-width: 796px; align-items: stretch;">
+					<select id="classSelect" class="search-input" aria-label="Class" required>
 						<option value="">-- Select Class --</option>
-					</select> <select id="subjectSelect" class="search-input"
-						onchange="loadMatchedStudents()">
+					</select>
+					<select id="subjectSelect" class="search-input" aria-label="Subject" required>
 						<option value="">-- Select Subject --</option>
 					</select>
-				</div>
+					<button type="submit" class="btn-calculate" style="background-color: var(--kv-orange);">LOAD</button>
+				</form>
 			</div>
 
 
@@ -105,6 +139,15 @@
                         <tbody id="calcBody"></tbody>
                     </table>
                 </div>
+                <div id="attendanceStatus" role="status" aria-atomic="true" hidden>
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                        <circle cx="10" cy="10" r="7"></circle>
+                        <path d="M7 10h6 M15 15l6 6"></path>
+                    </svg>
+                    <strong></strong>
+                    <span></span>
+                </div>
             </div>
             </div>
         </main>
@@ -112,6 +155,6 @@
 
     <script src="../Sidebar/Sidebar.js"></script>
     <script src="../Header/Header.js"></script>
-    <script src="Calculate-Absent-Percentage.js?v=10"></script>
+    <script src="Calculate-Absent-Percentage.js?v=12"></script>
 </body>
 </html>

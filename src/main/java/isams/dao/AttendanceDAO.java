@@ -123,8 +123,8 @@ public class AttendanceDAO {
 
             String sql =
                 "INSERT INTO ATTENDANCE " +
-                "(DATE_RECORDED, CLASS_SESS_ID, STU_ID, HOURS) " +
-                "SELECT TO_DATE(?, 'YYYY-MM-DD'), ?, ?,?" +
+                "(DATE_RECORDED, CLASS_SESS_ID, STU_ID, ATTENDANCERECORD, HOURS) " +
+                "SELECT TO_DATE(?, 'YYYY-MM-DD'), ?, ?, ?, ? " +
                 "FROM dual " +
                 "WHERE NOT EXISTS ( " +
                 "SELECT 1 FROM ATTENDANCE " +
@@ -137,9 +137,11 @@ public class AttendanceDAO {
             ps.setString(1, date);
             ps.setInt(2, classSessId);
             ps.setInt(3, studId);
-            ps.setDouble(4, hours);
-            ps.setInt(5, classSessId);
-            ps.setInt(6, studId);
+            ps.setString(4, "Absent");
+            ps.setDouble(5, hours);
+
+            ps.setInt(6, classSessId);
+            ps.setInt(7, studId);
 
             int row = ps.executeUpdate();
             success = row > 0;
